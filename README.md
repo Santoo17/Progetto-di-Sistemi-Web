@@ -65,8 +65,8 @@ cd backend
 bin/rails server
 ```
 
-L'API ascolta su `http://localhost:3000` (modificabile con la variabile `PORT`).
-CORS è abilitato per l'origine del frontend tramite `rack-cors`.
+L'API ascolta su `http://localhost:3000`.
+CORS è abilitato per l'origine del frontend.
 
 ### Test
 
