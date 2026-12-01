@@ -23,7 +23,7 @@ classDiagram
     User "1" -- "0-N" Order : effettua
     Cart "1" -- "0-N" CartItem : contiene
     Product "1" -- "0-1" CartItem : è in
-    Order "1" -- "0-N" OrderItem : contiene
+    Order "1" -- "1-N" OrderItem : contiene
     Product "1" -- "0-1" OrderItem : è in
 ```
 
