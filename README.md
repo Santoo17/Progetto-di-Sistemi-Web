@@ -49,7 +49,7 @@ Il seed popola il catalogo prodotti e crea gli utenti di prova:
 | Ruolo | Email | Password |
 |---|---|---|
 | Admin | `admin@shoprails.it` | password123 |
-| Cliente | `cliente@example.com` | password123 |
+| Client | `client@example.com` | password123 |
 
 | Prodotto | Prezzo | tags |
 |---|---|---|
