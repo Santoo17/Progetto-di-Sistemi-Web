@@ -85,7 +85,7 @@ ng serve
 
 L'applicazione è servita su `http://localhost:4200`. L'URL del backend è fornito ai servizi tramite il token di injection `API_URL`.
 
-##5  Avvio con Dockercompose
+## 5  Avvio con Dockercompose
 Backend e frontend posso essere avviati simultaneamente tramite il file docker-compose.yaml
 
 ### Prerequisiti
