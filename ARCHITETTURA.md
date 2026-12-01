@@ -20,11 +20,11 @@ flowchart LR
 classDiagram
     direction LR
     User "1" -- "1" Cart : possiede
-    User "1" -- "0..*" Order : effettua
-    Cart "1" -- "0..*" CartItem : contiene
-    Product "1" -- "0..1" CartItem : è in
-    Order "1" -- "0..*" OrderItem : contiene
-    Product "1" -- "0..1" OrderItem : è in
+    User "1" -- "0-N" Order : effettua
+    Cart "1" -- "0-N" CartItem : contiene
+    Product "1" -- "0-1" CartItem : è in
+    Order "1" -- "0-N" OrderItem : contiene
+    Product "1" -- "0-1" OrderItem : è in
 ```
 
 | Modello | Descrizione | Campi principali |
