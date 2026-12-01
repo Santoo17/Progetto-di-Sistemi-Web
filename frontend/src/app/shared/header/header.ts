@@ -43,10 +43,10 @@ export class Header {
     if (this.auth.isLoggedIn()) {
       if (confirm('Vuoi davvero uscire?')) {
         this.auth.logout();
+        this.snackbar.open('Logout effettuato con successo', 'Chiudi', { duration: 2500 });
       }
-    } else {
-      this.router.navigate(['/login']);
-    }
+    } 
+    this.router.navigate(['/login']);
   }
 
   toggleOrders(): void {

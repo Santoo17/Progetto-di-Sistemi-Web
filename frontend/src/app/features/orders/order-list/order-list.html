@@ -1,7 +1,11 @@
 <section class="orders-container">
   
   <div>
+    @if (isAdmin()) {
+      <h1>Gestione ordini</h1>
+    } @else{
     <h1>I miei ordini</h1>
+    }
     <button class="back-button" mat-raised-button color="primary" routerLink="/products">
       Torna al catalogo
     </button>
@@ -83,6 +87,19 @@
                 </ul>
                 <h3>Data effettiva dell'ordine</h3>
                 <p>{{ order.created_at | date:'dd/MM/yyyy HH:mm:ss' }}</p>
+                @if (isAdmin()) {
+                  <h3>Gestione stato</h3>
+                  <mat-form-field appearance="outline">
+                    <mat-label>Stato ordine</mat-label>
+                    <mat-select
+                      [value]="order.status"
+                      (selectionChange)="onStatusChange(order, $event.value)">
+                      @for (s of statuses; track s) {
+                        <mat-option [value]="s">{{ s }}</mat-option>
+                      }
+                    </mat-select>
+                  </mat-form-field>
+                }
               </div>
 
             </mat-expansion-panel>

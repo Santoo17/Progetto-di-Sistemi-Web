@@ -22,6 +22,6 @@ export class OrderService {
   }
 
   updateStatus(id: number, status: string): Observable<OrderRead> {
-    return this.http.patch<OrderRead>(`${this.baseUrl}/orders/${id}`, { status });
+    return this.http.patch<OrderRead>(`${this.baseUrl}/orders/${id}/status`, { status });
   }
 }

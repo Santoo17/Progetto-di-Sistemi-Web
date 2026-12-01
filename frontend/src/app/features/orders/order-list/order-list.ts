@@ -16,6 +16,8 @@ import { FormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { HttpStateCard } from '../../../shared/http/http-state-card/http-state-card';
+import { AuthService } from '../../../core/services/auth';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-order-list',
@@ -33,16 +35,24 @@ import { HttpStateCard } from '../../../shared/http/http-state-card/http-state-c
     DatePipe,
     FormsModule,
     MatFormFieldModule,
-    MatSelectModule
+    MatSelectModule,
+    MatSnackBarModule
   ],
   templateUrl: './order-list.html',
   styleUrl: './order-list.scss'
 })
 export class OrderList {
+  private auth = inject(AuthService);
   private readonly orderService = inject(OrderService);
+  private snackBar = inject(MatSnackBar);
+
+
   protected filters: OrderFilters = { status: '', sort: '' };
   private filters$ = new BehaviorSubject<OrderFilters>({ ...this.filters });
   private reload$ = new BehaviorSubject<void>(undefined);
+  readonly isAdmin = this.auth.isAdmin;
+  statuses= ['pending', 'paid', 'shipped', 'completed', 'cancelled'];
+
 
   // Caricamento (loading / success / error), condiviso tra statuses$ e state$
   private result$: Observable<HttpState<OrderRead[]>> = this.reload$.pipe(
@@ -107,5 +117,22 @@ export class OrderList {
 
   reload() {
     this.reload$.next();
+  }
+
+  onStatusChange(order: OrderRead, status: string) {
+    const previous = order.status;
+    order.status = status;
+    this.orderService.updateStatus(order.id, status).subscribe({
+      next: () =>
+        this.snackBar.open('Stato dell\'ordine aggiornato con successo', 'OK', { duration: 3000 }),
+      error: () => {
+        order.status = previous;
+        this.snackBar.open(
+          'Impossibile aggiornare lo stato dell\'ordine: l\'aggiornamento viola la policy di update. Lo stato è stato ripristinato.',
+          'OK',
+          { duration: 5000 },
+        );
+      },
+    });
   }
 }
