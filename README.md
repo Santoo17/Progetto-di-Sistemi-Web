@@ -10,7 +10,7 @@ Per i dettagli su modelli, flusso di acquisto e funzionalità avanzate: [ARCHITE
 ## 1. Prerequisiti software
 
 | Componente | Versione |
-|---|---|---|
+|---|---|
 | Ruby | 3.4.9 |
 | Rails | 8.1.4.1 |
 | Bundler | ≥ 2.5 |

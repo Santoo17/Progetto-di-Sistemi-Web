@@ -29,11 +29,11 @@ erDiagram
 | Modello | Descrizione | Campi principali |
 |---|---|---|
 | **User** | Utente registrato. Password cifrata con `bcrypt` (`has_secure_password`). | `name`, `email` (univoca), `password_digest`, `role` (`user` / `admin`) |
-| **Product** | Articolo del catalogo, con immagine allegata tramite Active Storage. | `title`, `description`, `price`, `tags` (array), `image` |
+| **Product** | Articolo del catalogo | `title`, `description`, `price`, `tags` (array), `image` |
 | **Cart** | Carrello persistente, uno solo per utente. | `user_id` (univoco) |
 | **CartItem** | Riga del carrello, un prodotto compare una sola volta per carrello. | `cart_id`, `product_id`, `quantity`, `unit_price` |
 | **Order** | Ordine creato al checkout a partire dal carrello. | `user_id`, `shipping_address`, `city`, `postal_code`, `total`, `status` |
-| **OrderItem** | Riga dell'ordine: copia di prodotto, quantità e prezzo al momento dell'acquisto, così lo storico non cambia se il prezzo del prodotto viene modificato. | `order_id`, `product_id`, `quantity`, `unit_price` |
+| **OrderItem** | Riga dell'ordine: copia di prodotto, quantità e prezzo al momento dell'acquisto,  | `order_id`, `product_id`, `quantity`, `unit_price` |
 
 Lo `status` di un ordine è un enum con valori: `pending`, `paid`, `shipped`, `completed`, `cancelled`.
 Un prodotto presente in almeno un ordine non può essere eliminato (`restrict_with_error`); eliminando un utente vengono eliminati carrello e ordini.
